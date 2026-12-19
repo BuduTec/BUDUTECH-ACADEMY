@@ -548,7 +548,7 @@ CREATE POLICY course_images_public_catalogue ON public.course_images FOR SELECT
 -- Live drift: live get_my_role() returns text (profiles.role is text live,
 -- not the user_role enum in repo migrations); CREATE OR REPLACE cannot
 -- change return type, so match live text and cast explicitly.
-CREATE OR REPLACE FUNCTION public.get_my_role()
+DROP FUNCTION IF EXISTS public.get_my_role(); CREATE OR REPLACE FUNCTION public.get_my_role()
 RETURNS text
 LANGUAGE sql
 SECURITY DEFINER
