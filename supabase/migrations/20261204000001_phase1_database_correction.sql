@@ -93,11 +93,11 @@ DROP POLICY IF EXISTS lessons_admin_all ON public.lessons;          -- dup of le
 DROP POLICY IF EXISTS progress_admin_all ON public.lesson_progress; -- dup of progress_admin
 DROP POLICY IF EXISTS progress_modify_own ON public.lesson_progress;-- dead (students table)
 DROP POLICY IF EXISTS progress_select_own ON public.lesson_progress;-- dead (students table)
-DROP POLICY IF EXISTS enrollments_select_own ON public.enrollments; -- dead (students table)
-DROP POLICY IF EXISTS event_registrations_select_own ON public.event_registrations; -- dead
-DROP POLICY IF EXISTS referrals_select_own ON public.referrals;     -- dead (students table)
-DROP POLICY IF EXISTS modules_admin_all ON public.course_modules;   -- legacy table, inert after repoint
-DROP POLICY IF EXISTS modules_public_published_course ON public.course_modules; -- legacy table
+DO $$ BEGIN IF to_regclass('public.enrollments') IS NOT NULL THEN EXECUTE 'DROP POLICY IF EXISTS enrollments_select_own ON public.enrollments'; END IF; END $$; -- dead (students table)
+DO $$ BEGIN IF to_regclass('public.event_registrations') IS NOT NULL THEN EXECUTE 'DROP POLICY IF EXISTS event_registrations_select_own ON public.event_registrations'; END IF; END $$; -- dead
+DO $$ BEGIN IF to_regclass('public.referrals') IS NOT NULL THEN EXECUTE 'DROP POLICY IF EXISTS referrals_select_own ON public.referrals'; END IF; END $$;     -- dead (students table)
+DO $$ BEGIN IF to_regclass('public.course_modules') IS NOT NULL THEN EXECUTE 'DROP POLICY IF EXISTS modules_admin_all ON public.course_modules'; END IF; END $$;   -- legacy table, inert after repoint
+DO $$ BEGIN IF to_regclass('public.course_modules') IS NOT NULL THEN EXECUTE 'DROP POLICY IF EXISTS modules_public_published_course ON public.course_modules'; END IF; END $$; -- legacy table
 
 -- 10. Course completion, recorded server-side only (H5, corrected).
 --     Verifies all published lessons are completed, then inserts.
