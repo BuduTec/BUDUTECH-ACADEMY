@@ -1,0 +1,141 @@
+import React from 'react';
+import Link from 'next/link';
+import { Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { SITE_CONFIG, COURSE_CATEGORIES } from '@/lib/constants';
+import { BrandLogo } from '@/components/BrandLogo';
+import { CookieSettingsButton } from '@/components/analytics/CookieSettingsButton';
+import { isAnalyticsEnabled } from '@/lib/analytics';
+
+export function PublicFooter() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="bg-btdark text-white border-t border-slate-800">
+      <div className="container-bt pt-16 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="flex flex-col items-start gap-2">
+              <BrandLogo className="h-10" onDark />
+              <p className="text-xs font-semibold tracking-wider text-btgreen uppercase">
+                BuduTech Academy
+              </p>
+            </div>
+            <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
+              Practical AI, digital skills and business setup education from BuduTech Services Limited in Port Harcourt, Nigeria.
+            </p>
+            <div className="pt-2 flex items-center gap-3 text-xs text-slate-400">
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-400" />
+              <span>Clear lessons. Honest guidance. No invented results.</span>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div className="space-y-4">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
+              Quick Links
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li>
+                <Link href="/courses" className="hover:text-btgreen transition-colors flex items-center gap-1">
+                  <span>Browse Courses</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-btgreen transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-btgreen transition-colors">
+                  Frequently Asked Questions
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-btgreen transition-colors">
+                  Contact & Support
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" prefetch={false} className="hover:text-btgreen transition-colors">
+                  Student Portal
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Training Areas */}
+          <div className="space-y-4">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
+              Course Topics
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              {COURSE_CATEGORIES.map((cat) => (
+                <li key={cat.slug}>
+                  <Link
+                    href={`/courses?category=${cat.slug}`}
+                    className="hover:text-btgreen transition-colors flex items-center justify-between"
+                  >
+                    <span>{cat.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Details */}
+          <div className="space-y-4">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white">
+              Contact
+            </h4>
+            <div className="space-y-3 text-sm text-slate-300">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-btgreen shrink-0 mt-0.5" />
+                <span>{SITE_CONFIG.contact.address}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-btgreen shrink-0" />
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="hover:text-btgreen transition-colors"
+                >
+                  {SITE_CONFIG.contact.email}
+                </a>
+              </div>
+              <div className="pt-2">
+                <a
+                  href="https://budutech.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-green text-xs py-2 px-4 inline-flex items-center gap-1.5"
+                >
+                  <span>Visit budutech.app</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div>
+            &copy; {currentYear} {SITE_CONFIG.companyName}. All rights reserved.
+          </div>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/refunds" className="hover:text-white transition-colors">
+              Refund Policy
+            </Link>
+            {isAnalyticsEnabled() && <CookieSettingsButton />}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
