@@ -1,3 +1,5 @@
+ALTER TABLE public.announcements ADD COLUMN IF NOT EXISTS scheduled_at TIMESTAMPTZ;
+ALTER TABLE public.announcements ADD COLUMN IF NOT EXISTS is_global BOOLEAN NOT NULL DEFAULT false;
 DROP POLICY IF EXISTS notifications_own_delete ON public.notifications;
 CREATE POLICY notifications_own_delete ON public.notifications FOR DELETE TO authenticated USING (user_id = auth.uid());
 DROP POLICY IF EXISTS announcements_eligible_read ON public.announcements;
